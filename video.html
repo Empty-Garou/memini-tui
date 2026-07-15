@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Для тебя ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<meta property="og:title" content="Memini tui • Adelina">
+<meta property="og:description" content="Маленькое путешествие, которое я приготовил для тебя ❤️">
+<meta property="og:type" content="website">
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<section class="hero">
+
+<div class="glass">
+
+<h1>А тут я просто не смог промолчать</h1>
+
+<p>
+
+Иногда хочется не просто писать слова, а показать их — вот моя маленькая попытка.
+
+</p>
+
+<video
+id="loveVideo"
+controls
+autoplay
+playsinline>
+
+<source src="assets/videos/video.mp4" type="video/mp4">
+
+</video>
+
+<br><br>
+
+<button id="skipVideo" class="btn-continue">
+
+Продолжить ❤️
+
+</button>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+const video=document.getElementById("loveVideo");
+
+video.onended=()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+location.href="support.html";
+
+},900);
+
+}
+
+document.getElementById("skipVideo").onclick=()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+location.href="support.html";
+
+},900);
+
+}
+
+</script>
+
+</body>
+
+</html>
