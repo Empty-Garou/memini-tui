@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Твои фотки ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<meta property="og:title" content="Memini tui • Adelina">
+<meta property="og:description" content="Маленькое путешествие, которое я приготовил для тебя ❤️">
+<meta property="og:type" content="website">
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<audio id="bgMusic" loop>
+<source src="assets/music/my music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-float music-toggle" title="Музыка">🎵</div>
+
+<section class="hero">
+
+<div class="glass">
+
+<h1>Твои фотки сводят меня с ума</h1>
+
+<h2>Каждый день я влюбляюсь в них заново ❤️</h2>
+
+<div class="gallery">
+
+<div class="photo">
+
+<img src="assets/images/1.jpg" alt="">
+
+<p>Эта улыбка — то, ради чего хочется просыпаться по утрам.</p>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/2.jpg" alt="">
+
+<p>Здесь ты настоящая — и именно в этом вся твоя магия.</p>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/3.jpg" alt="">
+
+<p>Один этот взгляд — и я снова влюбляюсь, как в первый раз.</p>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/4.jpg" alt="">
+
+<p>Не знаю, как у тебя получается быть настолько красивой без усилий.</p>
+
+</div>
+
+<div class="photo">
+
+<img src="assets/images/5.jpg" alt="">
+
+<p>Смотрю на это фото и понимаю — мне невероятно повезло.</p>
+
+</div>
+
+</div>
+
+<br><br>
+
+<button id="nextGallery" class="btn-continue">
+
+Продолжить ❤️
+
+</button>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+document.getElementById("nextGallery").onclick=()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+location.href="video.html";
+
+},900);
+
+}
+
+</script>
+
+</body>
+
+</html>

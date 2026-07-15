@@ -1,0 +1,1791 @@
+/* ===========================
+   MEMINI TUI • ADELINA
+   Style.css Part 1
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    color:#fff;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    background:
+    radial-gradient(circle at top,#253968 0%,#11172d 35%,#050814 100%);
+
+    position:relative;
+
+    transition:1s;
+
+}
+
+/* ======================
+        STARS
+====================== */
+
+.stars{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+.stars::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:2px;
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+
+    5vw 8vh white,
+    12vw 22vh white,
+    17vw 75vh white,
+    25vw 40vh white,
+    31vw 13vh white,
+    39vw 81vh white,
+    48vw 25vh white,
+    55vw 65vh white,
+    63vw 12vh white,
+    70vw 45vh white,
+    78vw 82vh white,
+    84vw 19vh white,
+    91vw 55vh white,
+    96vw 30vh white,
+
+    8vw 90vh white,
+    15vw 58vh white,
+    28vw 91vh white,
+    44vw 9vh white,
+    59vw 92vh white,
+    74vw 4vh white,
+    88vw 68vh white;
+
+    animation:twinkle 5s ease-in-out infinite alternate;
+
+}
+
+/* ======================
+        MOON
+====================== */
+
+.moon{
+
+    position:fixed;
+
+    top:70px;
+
+    right:80px;
+
+    width:170px;
+
+    height:170px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle at 35% 35%,
+    #ffffff,
+    #f3f3f3 40%,
+    #ddd 65%,
+    #cacaca 100%);
+
+    box-shadow:
+
+    0 0 40px rgba(255,255,255,.45),
+
+    0 0 90px rgba(255,255,255,.15);
+
+    z-index:2;
+
+    animation:moonFloat 8s ease-in-out infinite;
+
+}
+
+/* ======================
+      PARTICLES
+====================== */
+
+.particles{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:2;
+
+    overflow:hidden;
+
+}
+
+.particles::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+
+    radial-gradient(circle,#ffffff99 1px,transparent 1px);
+
+    background-size:120px 120px;
+
+    opacity:.25;
+
+    animation:particlesMove 40s linear infinite;
+
+}
+
+/* ======================
+      HERO
+====================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    position:relative;
+
+    z-index:10;
+
+}
+
+/* ======================
+      GLASS CARD
+====================== */
+
+.glass{
+
+    width:min(900px,95%);
+
+    padding:70px;
+
+    border-radius:40px;
+
+    backdrop-filter:blur(28px);
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+
+    0 30px 70px rgba(0,0,0,.35);
+
+    text-align:center;
+
+    animation:cardFloat 7s ease-in-out infinite;
+
+}
+
+.small-title{
+
+    display:block;
+
+    font-size:15px;
+
+    color:#e8d7ff;
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    margin-bottom:18px;
+
+}
+
+h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:78px;
+
+    font-weight:700;
+
+    letter-spacing:3px;
+
+    margin-bottom:8px;
+
+    text-shadow:
+
+    0 0 25px rgba(255,255,255,.35);
+
+}
+
+h2{
+
+    font-size:42px;
+
+    color:#ffb7d6;
+
+    margin-bottom:30px;
+
+    font-weight:500;
+
+}
+
+.line{
+
+    width:90px;
+
+    height:2px;
+
+    margin:0 auto 35px;
+
+    background:
+
+    linear-gradient(90deg,
+    transparent,
+    #ffffff,
+    transparent);
+
+}
+
+#typingText{
+
+    font-size:20px;
+
+    line-height:1.9;
+
+    color:#efefef;
+
+    max-width:650px;
+
+    margin:auto auto 50px;
+
+    font-weight:300;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+/* ===========================
+        BUTTONS
+=========================== */
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:18px 42px;
+
+    border-radius:999px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    color:#fff;
+
+    letter-spacing:.5px;
+
+}
+
+#musicButton{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    backdrop-filter:blur(12px);
+
+}
+
+#musicButton:hover{
+
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,.16);
+
+    box-shadow:
+
+    0 15px 40px rgba(255,255,255,.12);
+
+}
+
+#startButton{
+
+    background:linear-gradient(
+    135deg,
+    #ff7db6,
+    #ffb7d6);
+
+    box-shadow:
+
+    0 20px 45px rgba(255,125,182,.35);
+
+}
+
+#startButton:hover{
+
+    transform:translateY(-6px) scale(1.05);
+
+    box-shadow:
+
+    0 25px 60px rgba(255,125,182,.55);
+
+}
+
+/* ===========================
+       LOADING SCREEN
+=========================== */
+
+.loading-screen{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#050814;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    animation:loadingFade 2.5s forwards;
+
+}
+
+.loading-screen span{
+
+    font-size:22px;
+
+    letter-spacing:5px;
+
+    color:white;
+
+    animation:pulse 1.2s infinite;
+
+}
+
+/* ===========================
+       SCROLL HINT
+=========================== */
+
+.scrollHint{
+
+    position:absolute;
+
+    bottom:30px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:32px;
+
+    opacity:.65;
+
+    animation:bounce 2s infinite;
+
+}
+
+/* ===========================
+        LETTER
+=========================== */
+
+.letter{
+
+    display:none;
+
+    margin-top:45px;
+
+    background:#fffefb;
+
+    color:#2d2d2d;
+
+    border-radius:30px;
+
+    padding:45px;
+
+    max-width:760px;
+
+    margin-left:auto;
+
+    margin-right:auto;
+
+    box-shadow:
+
+    0 25px 60px rgba(0,0,0,.25);
+
+    animation:letterShow .8s ease;
+
+}
+
+.letter p{
+
+    font-size:22px;
+
+    line-height:2;
+
+    margin-bottom:24px;
+
+    color:#333;
+
+    font-family:"Cormorant Garamond",serif;
+
+}
+
+#openLetter{
+
+    margin-top:40px;
+
+    background:linear-gradient(
+    135deg,
+    #ff8cbc,
+    #ffb8da);
+
+    color:white;
+
+    font-size:20px;
+
+    padding:18px 40px;
+
+    border-radius:999px;
+
+    box-shadow:
+
+    0 20px 40px rgba(255,140,188,.35);
+
+}
+
+#openLetter:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ===========================
+      IMAGE GALLERY
+=========================== */
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:28px;
+
+    margin-top:60px;
+
+}
+
+.gallery img{
+
+    width:100%;
+
+    border-radius:25px;
+
+    transition:.4s;
+
+    cursor:pointer;
+
+    box-shadow:
+
+    0 20px 45px rgba(0,0,0,.25);
+
+}
+
+.gallery img:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:
+
+    0 30px 60px rgba(255,255,255,.12);
+
+}
+
+/* ===========================
+         VIDEO
+=========================== */
+
+video{
+
+    width:100%;
+
+    border-radius:25px;
+
+    box-shadow:
+
+    0 30px 60px rgba(0,0,0,.4);
+
+}
+
+/* ===========================
+       SUPPORT CARDS
+=========================== */
+
+.support-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:25px;
+
+    margin-top:50px;
+
+}
+
+.support-card{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    transition:.35s;
+
+    backdrop-filter:blur(18px);
+
+}
+
+.support-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+
+    0 25px 60px rgba(255,255,255,.12);
+
+}
+/* ===========================
+        ANIMATIONS
+=========================== */
+
+@keyframes twinkle{
+
+    0%{
+
+        opacity:.3;
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.6);
+
+    }
+
+    100%{
+
+        opacity:.3;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes moonFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+@keyframes particlesMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-400px);
+
+    }
+
+}
+
+@keyframes cardFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes pulse{
+
+    0%{
+
+        opacity:.5;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.5;
+
+    }
+
+}
+
+@keyframes bounce{
+
+    0%{
+
+        transform:translate(-50%,0);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,-12px);
+
+    }
+
+    100%{
+
+        transform:translate(-50%,0);
+
+    }
+
+}
+
+@keyframes loadingFade{
+
+    0%{
+
+        opacity:1;
+
+    }
+
+    80%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        visibility:hidden;
+
+    }
+
+}
+
+@keyframes letterShow{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px) scale(.96);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.fade-up{
+
+    animation:fadeUp .8s ease both;
+
+}
+
+/* ===========================
+      CUSTOM SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#08111f;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff97c6;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#ff79b5;
+
+}
+
+/* ===========================
+      TEXT SELECTION
+=========================== */
+
+::selection{
+
+    background:#ff97c6;
+
+    color:white;
+
+}
+
+/* ===========================
+        LINKS
+=========================== */
+
+a{
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    color:#ffd3e8;
+
+}
+
+/* ===========================
+       RESPONSIVE
+=========================== */
+
+@media(max-width:1100px){
+
+    .glass{
+
+        padding:55px;
+
+    }
+
+    h1{
+
+        font-size:60px;
+
+    }
+
+    h2{
+
+        font-size:34px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+
+        overflow-x:hidden;
+
+    }
+
+    .moon{
+
+        width:110px;
+
+        height:110px;
+
+        right:20px;
+
+        top:25px;
+
+    }
+
+    .glass{
+
+        padding:35px 25px;
+
+        border-radius:28px;
+
+    }
+
+    h1{
+
+        font-size:46px;
+
+    }
+
+    h2{
+
+        font-size:28px;
+
+    }
+
+    #typingText{
+
+        font-size:17px;
+
+        line-height:1.8;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    button{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
+    .letter{
+
+        padding:28px;
+
+    }
+
+    .letter p{
+
+        font-size:19px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    h1{
+
+        font-size:38px;
+
+    }
+
+    h2{
+
+        font-size:24px;
+
+    }
+
+    .small-title{
+
+        letter-spacing:2px;
+
+        font-size:13px;
+
+    }
+
+    #typingText{
+
+        font-size:16px;
+
+    }
+
+    .scrollHint{
+
+        display:none;
+
+    }
+
+}
+
+/* ===========================
+          THE END
+=========================== *//* ===========================
+   FLOATING HEARTS
+=========================== */
+
+.floating-heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    z-index:999;
+
+    pointer-events:none;
+
+    color:#ff8ebf;
+
+    text-shadow:
+
+    0 0 10px rgba(255,120,180,.6);
+
+    animation:heartFly linear forwards;
+
+}
+
+@keyframes heartFly{
+
+    0%{
+
+        transform:
+        translateY(0)
+        scale(.7)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(-120vh)
+        translateX(60px)
+        scale(1.3)
+        rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+      SAKURA PETALS
+=========================== */
+
+.petal{
+
+    position:fixed;
+
+    top:-60px;
+
+    z-index:998;
+
+    pointer-events:none;
+
+    animation:petalFall linear forwards;
+
+    filter:drop-shadow(0 0 8px rgba(255,170,210,.4));
+
+}
+
+@keyframes petalFall{
+
+    0%{
+
+        transform:
+        translateY(0)
+        translateX(0)
+        rotate(0deg);
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+        translateY(120vh)
+        translateX(120px)
+        rotate(540deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===========================
+      IMAGE ZOOM
+=========================== */
+
+.image-viewer{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.92);
+
+    backdrop-filter:blur(10px);
+
+    z-index:10000;
+
+    animation:fadeViewer .4s ease;
+
+}
+
+.image-viewer img{
+
+    max-width:90%;
+
+    max-height:90%;
+
+    border-radius:25px;
+
+    box-shadow:
+
+    0 25px 70px rgba(0,0,0,.55);
+
+}
+
+@keyframes fadeViewer{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+.photo{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.photo img{
+
+width:100%;
+
+height:360px;
+
+object-fit:cover;
+
+border-radius:22px;
+
+transition:.4s;
+
+cursor:pointer;
+
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+}
+
+.photo img:hover{
+
+transform:scale(1.05) rotate(-1deg);
+
+}
+
+.photo p{
+
+text-align:center;
+
+font-size:18px;
+
+color:#ececec;
+
+line-height:1.8;
+
+margin-top:5px;
+
+}
+video{
+
+width:100%;
+
+max-height:650px;
+
+border-radius:25px;
+
+background:#000;
+
+box-shadow:
+
+0 30px 70px rgba(0,0,0,.45);
+
+transition:.4s;
+
+}
+
+video:hover{
+
+transform:scale(1.01);
+
+}
+
+#skipVideo{
+
+margin-top:35px;
+
+}
+.support-card{
+
+cursor:pointer;
+
+transition:.4s;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.support-card::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:100%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.18),
+
+transparent
+
+);
+
+transition:.8s;
+
+}
+
+.support-card:hover::before{
+
+left:120%;
+
+}
+
+.support-card h2{
+
+margin-bottom:18px;
+
+color:#ffd2e6;
+
+}
+
+.support-card p{
+
+font-size:17px;
+
+line-height:1.8;
+
+color:#f2f2f2;
+
+}
+/* ===========================
+   ОБНОВЛЕНИЕ • ПО ЗАПРОСУ
+   Красивая кнопка "продолжить",
+   плавающая музыка, конверт, квиз
+=========================== */
+
+/* ---------- Универсальная красивая кнопка "продолжить" ---------- */
+
+.btn-continue{
+
+    display:inline-block;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    padding:18px 46px;
+
+    border-radius:999px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+    color:#fff;
+
+    font-family:'Poppins',sans-serif;
+
+    background:linear-gradient(135deg,#ff7db6,#ffb7d6);
+
+    box-shadow:0 20px 45px rgba(255,125,182,.4);
+
+    transition:.35s;
+
+    position:relative;
+
+}
+
+.btn-continue:hover{
+
+    transform:translateY(-6px) scale(1.05);
+
+    box-shadow:0 25px 60px rgba(255,125,182,.6);
+
+}
+
+.btn-continue:active{
+
+    transform:translateY(-2px) scale(1.02);
+
+}
+
+/* лёгкое дыхание, чтобы кнопка сразу бросалась в глаза */
+
+@keyframes ctaPulse{
+
+    0%,100%{ box-shadow:0 20px 45px rgba(255,125,182,.4); }
+
+    50%{ box-shadow:0 20px 55px rgba(255,125,182,.7); }
+
+}
+
+.btn-continue{
+
+    animation:ctaPulse 2.6s ease-in-out infinite;
+
+}
+
+/* ---------- Плавающая кнопка музыки (на всех страницах кроме главной) ---------- */
+
+.music-float{
+
+    position:fixed;
+
+    top:24px;
+
+    left:24px;
+
+    z-index:5000;
+
+    width:56px;
+
+    height:56px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(14px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+.music-float:hover{
+
+    transform:scale(1.1);
+
+    background:rgba(255,255,255,.16);
+
+}
+
+.music-float.is-playing{
+
+    animation:musicSpin 4s linear infinite;
+
+}
+
+@keyframes musicSpin{
+
+    from{ transform:rotate(0deg); }
+
+    to{ transform:rotate(360deg); }
+
+}
+
+@media(max-width:768px){
+
+    .music-float{
+
+        top:16px;
+
+        left:16px;
+
+        width:48px;
+
+        height:48px;
+
+        font-size:19px;
+
+    }
+
+}
+
+/* ---------- Новый, изящный конверт ---------- */
+
+.envelope, .envelope *{
+
+    cursor:pointer;
+
+}
+
+.envelope{
+
+    display:inline-flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:14px;
+
+    padding:38px 55px;
+
+    border-radius:26px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.16);
+
+    backdrop-filter:blur(10px);
+
+    transition:.4s;
+
+    margin-top:10px;
+
+}
+
+.envelope:hover{
+
+    transform:translateY(-8px);
+
+    background:rgba(255,255,255,.1);
+
+    box-shadow:0 25px 55px rgba(255,183,214,.22);
+
+}
+
+.envelope-heart{
+
+    font-size:46px;
+
+    animation:sealPulse 2.4s ease-in-out infinite;
+
+}
+
+@keyframes sealPulse{
+
+    0%,100%{ transform:scale(1); }
+
+    50%{ transform:scale(1.14); }
+
+}
+
+.envelope h2{
+
+    font-size:20px;
+
+    font-weight:500;
+
+    color:#ffd7e8;
+
+    margin:0;
+
+}
+
+.envelope span.envelope-sub{
+
+    font-size:14px;
+
+    color:rgba(255,255,255,.55);
+
+    letter-spacing:.5px;
+
+}
+
+/* ---------- Страница вопросов (quiz.html) ---------- */
+
+.quiz-progress{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:8px;
+
+    margin-bottom:35px;
+
+}
+
+.quiz-progress span{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.2);
+
+    transition:.3s;
+
+}
+
+.quiz-progress span.active{
+
+    background:#ffb7d6;
+
+    box-shadow:0 0 10px rgba(255,183,214,.7);
+
+}
+
+.quiz-card{
+
+    display:none;
+
+}
+
+.quiz-card.active{
+
+    display:block;
+
+    animation:fadeUp .6s ease both;
+
+}
+
+.quiz-card h2{
+
+    font-size:30px;
+
+    color:#ffd7e8;
+
+    margin-bottom:28px;
+
+    font-family:'Cormorant Garamond',serif;
+
+}
+
+.quiz-options{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+    max-width:520px;
+
+    margin:0 auto 20px;
+
+}
+
+.quiz-option{
+
+    padding:16px 26px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.14);
+
+    color:#fff;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    text-align:left;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.quiz-option:hover{
+
+    background:rgba(255,255,255,.14);
+
+    transform:translateX(6px);
+
+}
+
+.quiz-option.selected{
+
+    background:linear-gradient(135deg,#ff7db6,#ffb7d6);
+
+    border-color:transparent;
+
+}
+
+.quiz-input{
+
+    width:100%;
+
+    max-width:520px;
+
+    margin:0 auto 20px;
+
+    display:block;
+
+    padding:16px 22px;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.18);
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.quiz-input::placeholder{
+
+    color:rgba(255,255,255,.45);
+
+}
+
+.quiz-nav{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:16px;
+
+    margin-top:10px;
+
+    flex-wrap:wrap;
+
+}
+
+.quiz-final .envelope-heart{
+
+    font-size:56px;
+
+}
+
+
+/* ---------- Единые вспомогательные классы (для консистентности) ---------- */
+
+.quiz-title{
+
+    font-size:46px;
+
+    margin-bottom:10px;
+
+}
+
+.quiz-subtitle{
+
+    max-width:600px;
+
+    margin:0 auto 26px;
+
+    color:#efefef;
+
+    font-weight:300;
+
+    font-size:17px;
+
+    line-height:1.8;
+
+}
+
+.quiz-final-title{
+
+    margin-top:10px;
+
+}
+
+.btn-secondary{
+
+    background:rgba(255,255,255,.08) !important;
+
+    box-shadow:none !important;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    animation:none !important;
+
+}
+
+.btn-secondary:hover{
+
+    background:rgba(255,255,255,.16) !important;
+
+    box-shadow:0 15px 40px rgba(255,255,255,.12) !important;
+
+}
+

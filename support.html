@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Когда тебе тяжело ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<meta property="og:title" content="Memini tui • Adelina">
+<meta property="og:description" content="Маленькое путешествие, которое я приготовил для тебя ❤️">
+<meta property="og:type" content="website">
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<audio id="bgMusic" loop>
+<source src="assets/music/my music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-float music-toggle" title="Музыка">🎵</div>
+
+<section class="hero">
+
+<div class="glass">
+
+<h1>Для тебя ❤️</h1>
+
+<p>
+
+Если однажды тебе станет тяжело...
+
+Открой одну из карточек.
+
+</p>
+
+<div class="support-grid">
+
+<div class="support-card">
+
+<h2>🌸 Если грустно</h2>
+
+<p>
+
+Помни...
+
+После самой длинной ночи всегда наступает рассвет.
+
+Ты намного сильнее,
+
+чем думаешь.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<h2>🤍 Если устала</h2>
+
+<p>
+
+Иногда лучший способ двигаться дальше —
+
+дать себе немного отдохнуть.
+
+Это не слабость.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<h2>🌙 Если не веришь в себя</h2>
+
+<p>
+
+Я верю.
+
+И этого уже достаточно,
+
+чтобы ты никогда не сдавалась.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<h2>✨ Если хочется плакать</h2>
+
+<p>
+
+Плачь.
+
+Не держи всё внутри.
+
+После дождя становится легче дышать.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<h2>❤️ Просто помни</h2>
+
+<p>
+
+Есть человек,
+
+которому очень важно,
+
+чтобы ты улыбалась.
+
+</p>
+
+</div>
+
+<div class="support-card">
+
+<h2>🫂 И последнее...</h2>
+
+<p>
+
+Береги себя.
+
+Пожалуйста.
+
+Для меня это очень важно.
+
+</p>
+
+</div>
+
+</div>
+
+<br><br>
+
+<button id="finishJourney" class="btn-continue">
+
+Последняя страница ❤️
+
+</button>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+document.getElementById("finishJourney").onclick=()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+location.href="ending.html";
+
+},900);
+
+}
+
+</script>
+
+</body>
+
+</html>

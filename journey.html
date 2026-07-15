@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Письмо для Аделины ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<meta property="og:title" content="Memini tui • Adelina">
+<meta property="og:description" content="Маленькое путешествие, которое я приготовил для тебя ❤️">
+<meta property="og:type" content="website">
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<audio id="bgMusic" loop>
+<source src="assets/music/my music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-float music-toggle" title="Музыка">🎵</div>
+
+<section class="hero">
+
+<div class="glass">
+
+<div class="envelope" id="openLetter">
+
+<div class="envelope-heart">
+
+❤️
+
+</div>
+
+<h2>
+
+Нажми, чтобы открыть письмо
+
+</h2>
+
+<span class="envelope-sub">от меня для тебя</span>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h1>
+
+Для Аделины
+
+</h1>
+
+<p>
+
+Привет, жоним.
+
+</p>
+
+<p>
+
+Если ты сейчас читаешь это письмо,
+
+значит ты уже прошла небольшую часть
+
+этого маленького путешествия.
+
+</p>
+
+<p>
+
+Я знаю,
+
+что сейчас тебе бывает тяжело.
+
+Иногда кажется,
+
+будто весь мир стал слишком шумным,
+
+а сил становится всё меньше.
+
+</p>
+
+<p>
+
+Но я хочу,
+
+чтобы хотя бы на несколько минут
+
+ты почувствовала спокойствие.
+
+</p>
+
+<p>
+
+Пусть этот сайт станет местом,
+
+куда можно вернуться,
+
+когда грустно,
+
+когда страшно,
+
+или когда просто хочется улыбнуться.
+
+</p>
+
+<p>
+
+Потому что ты очень дорога мне.
+
+❤️
+
+</p>
+
+<button id="nextPage" class="btn-continue">
+
+Продолжить путешествие ❤️
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+document.getElementById("nextPage").onclick=()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+location.href="quiz.html";
+
+},900);
+
+}
+
+</script>
+
+</body>
+
+</html>

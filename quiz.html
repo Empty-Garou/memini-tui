@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Немного вопросов ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<meta property="og:title" content="Memini tui • Adelina">
+<meta property="og:description" content="Маленькое путешествие, которое я приготовил для тебя ❤️">
+<meta property="og:type" content="website">
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<audio id="bgMusic" loop>
+<source src="assets/music/my music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-float music-toggle" title="Музыка">🎵</div>
+
+<section class="hero">
+
+<div class="glass">
+
+<span class="small-title">Маленькая остановка</span>
+
+<h1 class="quiz-title">Расскажи мне о себе</h1>
+
+<p class="quiz-subtitle">
+Несколько вопросов, чтобы я узнал о тебе чуточку больше 🤍
+</p>
+
+<div class="quiz-progress" id="quizProgress"></div>
+
+<div id="quizWrap">
+<!-- вопросы генерируются в script ниже -->
+</div>
+
+<div class="quiz-card quiz-final" id="quizFinal">
+
+<div class="envelope-heart">💌</div>
+
+<h2 class="quiz-final-title">Спасибо! ❤️</h2>
+
+<p class="quiz-subtitle">
+Если хочешь, можешь отправить мне свои ответы — это откроет твою почту с уже готовым письмом, останется только нажать «отправить».
+</p>
+
+<div class="quiz-nav">
+<button class="btn-continue" id="sendAnswers">💌 Отправить ответы</button>
+<button class="btn-continue btn-secondary" id="quizContinue">Продолжить путешествие ❤️</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+/* ==========================================================
+   ВАЖНО: ниже — вопросы, токен Telegram-бота и твоя почта.
+
+   Как получить TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID:
+   1. Напиши в Telegram боту @BotFather команду /newbot,
+      следуй инструкциям — он даст тебе токен (строка вида
+      123456:ABC-DEF...). Вставь её в TELEGRAM_BOT_TOKEN.
+   2. Напиши своему новому боту любое сообщение (просто "привет"),
+      затем открой в браузере:
+      https://api.telegram.org/bot<ТВОЙ_ТОКЕН>/getUpdates
+      Там в ответе найди "chat":{"id": ЧИСЛО ...} — это твой
+      TELEGRAM_CHAT_ID. Вставь его тоже.
+
+   Замени текст вопросов на то, что тебе правда интересно
+   узнать о ней, а "PUT_YOUR_EMAIL_HERE" — на свою почту
+   (это запасной способ, если Telegram вдруг не сработает).
+========================================================== */
+
+const TELEGRAM_BOT_TOKEN = "PUT_YOUR_BOT_TOKEN_HERE";
+const TELEGRAM_CHAT_ID = "PUT_YOUR_CHAT_ID_HERE";
+const MY_EMAIL = "PUT_YOUR_EMAIL_HERE@example.com";
+
+const questions = [
+
+    { type:"text", question:"Какой момент из последнего времени сделал тебя счастливой?" },
+    { type:"text", question:"Что сейчас больше всего поднимает тебе настроение?" },
+    { type:"choice", question:"Какой отдых тебе сейчас нужнее всего?",
+      options:["Тишина и покой","Обнимашки","Прогулка","Вкусная еда","Крепкий сон"] },
+    { type:"text", question:"О чём ты давно хотела мне рассказать, но не было повода?" },
+    { type:"choice", question:"Что ты чувствуешь, когда читаешь этот сайт?",
+      options:["Тепло","Улыбку","Слёзы (хорошие)","Спокойствие","Всё сразу 🤍"] },
+    { type:"text", question:"Что я могу сделать, чтобы тебе стало немного легче?" }
+
+];
+
+const answers = new Array(questions.length).fill("");
+
+let current = 0;
+
+const wrap = document.getElementById("quizWrap");
+const progress = document.getElementById("quizProgress");
+const finalCard = document.getElementById("quizFinal");
+
+function renderProgress(){
+
+    progress.innerHTML = "";
+
+    questions.forEach((_,i)=>{
+
+        const dot = document.createElement("span");
+
+        if(i===current) dot.classList.add("active");
+
+        progress.appendChild(dot);
+
+    });
+
+}
+
+function renderQuestion(){
+
+    if(current >= questions.length){
+
+        wrap.querySelectorAll(".quiz-card").forEach(c=>c.classList.remove("active"));
+
+        progress.style.display = "none";
+
+        finalCard.classList.add("active");
+
+        return;
+
+    }
+
+    renderProgress();
+
+    const q = questions[current];
+
+    const card = document.createElement("div");
+
+    card.className = "quiz-card active";
+
+    let inner = `<h2>${q.question}</h2>`;
+
+    if(q.type === "text"){
+
+        inner += `<input type="text" class="quiz-input" id="quizAnswerInput" placeholder="Твой ответ..." value="${answers[current] || ""}">`;
+
+    } else {
+
+        inner += `<div class="quiz-options">`;
+
+        q.options.forEach((opt,i)=>{
+
+            const sel = answers[current] === opt ? "selected" : "";
+
+            inner += `<div class="quiz-option ${sel}" data-opt="${opt}">${opt}</div>`;
+
+        });
+
+        inner += `</div>`;
+
+    }
+
+    inner += `<div class="quiz-nav">`;
+
+    if(current > 0){
+
+        inner += `<button class="btn-continue btn-secondary" id="quizBack">Назад</button>`;
+
+    }
+
+    inner += `<button class="btn-continue" id="quizNext">${current === questions.length-1 ? "Готово ❤️" : "Дальше"}</button>`;
+
+    inner += `</div>`;
+
+    card.innerHTML = inner;
+
+    wrap.innerHTML = "";
+
+    wrap.appendChild(card);
+
+    if(q.type === "choice"){
+
+        card.querySelectorAll(".quiz-option").forEach(opt=>{
+
+            opt.onclick = () => {
+
+                card.querySelectorAll(".quiz-option").forEach(o=>o.classList.remove("selected"));
+
+                opt.classList.add("selected");
+
+                answers[current] = opt.dataset.opt;
+
+            };
+
+        });
+
+    }
+
+    const nextBtn = document.getElementById("quizNext");
+
+    nextBtn.onclick = () => {
+
+        if(q.type === "text"){
+
+            answers[current] = document.getElementById("quizAnswerInput").value.trim();
+
+        }
+
+        current++;
+
+        renderQuestion();
+
+    };
+
+    const backBtn = document.getElementById("quizBack");
+
+    if(backBtn){
+
+        backBtn.onclick = () => {
+
+            if(q.type === "text"){
+
+                answers[current] = document.getElementById("quizAnswerInput").value.trim();
+
+            }
+
+            current--;
+
+            renderQuestion();
+
+        };
+
+    }
+
+    const inputEl = document.getElementById("quizAnswerInput");
+
+    if(inputEl){
+
+        inputEl.focus();
+
+        inputEl.addEventListener("keydown",(e)=>{
+
+            if(e.key === "Enter"){
+
+                nextBtn.click();
+
+            }
+
+        });
+
+    }
+
+}
+
+renderQuestion();
+
+document.getElementById("sendAnswers").onclick = async () => {
+
+    const btn = document.getElementById("sendAnswers");
+
+    btn.disabled = true;
+
+    btn.innerHTML = "Отправляю...";
+
+    let message = "💌 Ответы на вопросы:\n\n";
+
+    questions.forEach((q,i)=>{
+
+        const a = answers[i] && answers[i].length ? answers[i] : "—";
+
+        message += `❓ ${q.question}\n➡️ ${a}\n\n`;
+
+    });
+
+    try{
+
+        const resp = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+
+            method:"POST",
+
+            headers:{"Content-Type":"application/json"},
+
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: message })
+
+        });
+
+        if(!resp.ok) throw new Error("telegram error");
+
+        btn.innerHTML = "Отправлено ❤️";
+
+    } catch(err){
+
+        // запасной вариант, если Telegram не настроен или недоступен
+        btn.disabled = false;
+
+        btn.innerHTML = "💌 Отправить ответы";
+
+        let body = "Вот мои ответы ❤️%0D%0A%0D%0A";
+
+        questions.forEach((q,i)=>{
+
+            const a = answers[i] && answers[i].length ? answers[i] : "—";
+
+            body += encodeURIComponent(q.question) + "%0D%0A" + encodeURIComponent(a) + "%0D%0A%0D%0A";
+
+        });
+
+        window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent("Мои ответы для тебя")}&body=${body}`;
+
+    }
+
+};
+
+document.getElementById("quizContinue").onclick = () => {
+
+    document.body.style.opacity = "0";
+
+    setTimeout(()=>{
+
+        location.href = "gallery.html";
+
+    },900);
+
+};
+
+</script>
+
+</body>
+
+</html>

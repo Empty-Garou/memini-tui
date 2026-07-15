@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Конец путешествия ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+<meta property="og:title" content="Memini tui • Adelina">
+<meta property="og:description" content="Маленькое путешествие, которое я приготовил для тебя ❤️">
+<meta property="og:type" content="website">
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<audio id="bgMusic" loop>
+<source src="assets/music/my music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-float music-toggle" title="Музыка">🎵</div>
+
+<section class="hero">
+
+<div class="glass">
+
+<span class="small-title">
+Путешествие подошло к концу...
+</span>
+
+<h1>
+Спасибо, что дошла
+</h1>
+
+<h2>
+до самого конца ❤️
+</h2>
+
+<div class="line"></div>
+
+<p id="typingText">
+
+Это путешествие подходит к концу,
+но то, что я чувствую к тебе — нет.
+
+<br><br>
+
+Что бы ни происходило,
+помни, что ты не одна.
+
+<br><br>
+
+Я рядом. Сейчас, завтра
+и во все дни после.
+
+<br><br>
+
+Возвращайся сюда,
+когда захочешь снова
+почувствовать это тепло.
+
+<br><br>
+
+Люблю тебя. ❤️
+
+</p>
+
+<div class="buttons">
+
+<button id="restartButton" class="btn-continue">
+🌙 Начать сначала
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+
+document.getElementById("restartButton").onclick=()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+location.href="index.html";
+
+},900);
+
+}
+
+</script>
+
+</body>
+
+</html>
